@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import cl.duoc.msOrdenes.dto.OrdenDTO;
 import cl.duoc.msOrdenes.model.Orden;
 import cl.duoc.msOrdenes.model.Trabajo;
 import cl.duoc.msOrdenes.service.OrdenService;
@@ -14,7 +15,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PutMapping;
-
 
 @RestController
 @RequestMapping("/api/v1/ordenes")
@@ -64,10 +64,10 @@ public class OrdenController {
         }
     }
     
-    @GetMapping("/patente/{patente}")
-    public ResponseEntity<Orden> obtenerOrdenPorPatente(@PathVariable String patente){
+    @GetMapping("/vehiculo/{id}")
+    public ResponseEntity<Orden> obtenerOrdenPorVehiculoId(@PathVariable Integer id){
         try {
-            Orden orden = service.buscarOrdenPorPatente(patente);
+            Orden orden = service.buscarOrdenesPorVehiculoId(id);
             return ResponseEntity.ok(orden);
         } catch (RuntimeException e) {
             return ResponseEntity.notFound().build();
@@ -76,7 +76,7 @@ public class OrdenController {
 
     @PostMapping
     public ResponseEntity<Orden> guardarOrden(@RequestBody Orden orden){
-        Orden nuevaOrden = service.crearOrden(orden);
+        Orden nuevaOrden = service.guardarOrden(orden);
         return ResponseEntity.ok(nuevaOrden);
     }
     
@@ -100,4 +100,13 @@ public class OrdenController {
         }
     }
 
+    @GetMapping("/detalle/{id}")
+    public ResponseEntity<OrdenDTO> mostrarDetalleOrden(@PathVariable Integer id) {
+        try {
+            OrdenDTO ordenDTO = service.mostrarDetalleOrden(id);
+            return ResponseEntity.ok(ordenDTO);
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
 }

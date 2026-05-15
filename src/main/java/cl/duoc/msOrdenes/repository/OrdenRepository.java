@@ -10,5 +10,5 @@ public interface OrdenRepository extends JpaRepository<Orden, Integer> {
 
     Optional<Orden> findByClienteId(Integer clienteId);
 
-    Optional<Orden> findByPatente(String patente);
+    Optional<Orden> findByVehiculoId(Integer vehiculoId);
 }

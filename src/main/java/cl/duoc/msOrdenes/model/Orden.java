@@ -1,15 +1,12 @@
 package cl.duoc.msOrdenes.model;
 
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.List;
-
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
@@ -37,11 +34,15 @@ public class Orden {
     private Date fechaOrden;
 
     @Column(nullable = false)
-    private Integer clienteId;
+    private Integer mecanicoId;
 
     @Column(nullable = false)
-    private String patente;
+    private Integer vehiculoId;
 
-    @OneToMany(mappedBy = "ordenTrabajo", cascade = CascadeType.ALL)
-    private List<Trabajo> trabajos = new ArrayList<>();
+    @Column(nullable = false)
+    private Integer clienteId;
+
+    @OneToMany
+    @JoinColumn(name = "trabajo_id", nullable = false)
+    private Trabajo trabajo;
 }

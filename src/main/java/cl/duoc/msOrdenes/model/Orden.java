@@ -7,7 +7,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -42,7 +42,7 @@ public class Orden {
     @Column(nullable = false)
     private Integer clienteId;
 
-    @OneToMany
+    @ManyToOne
     @JoinColumn(name = "trabajo_id", nullable = false)
     private Trabajo trabajo;
 }

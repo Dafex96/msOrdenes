@@ -26,7 +26,4 @@ public class Trabajo {
 
     @Column(nullable = false)
     private Integer precio;
-
-    @Column(nullable = false)
-    private Integer mecanicoId;
 }

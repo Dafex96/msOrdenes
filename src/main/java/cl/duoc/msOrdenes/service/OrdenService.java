@@ -53,8 +53,8 @@ public class OrdenService {
         return repoOrden.findByVehiculoId(vehiculoId).orElseThrow(() -> new RuntimeException("Vehiculo no encontrado"));
     }
 
-    public Trabajo buscarTrabajosPorMecanicoId(Integer mecanicoId){
-        return repoTrabajo.findByMecanicoId(mecanicoId).orElseThrow(() -> new RuntimeException("Mecanico no encontrado"));
+    public Orden buscarTrabajosPorMecanicoId(Integer mecanicoId){
+        return repoOrden.findByMecanicoId(mecanicoId).orElseThrow(() -> new RuntimeException("Mecanico no encontrado"));
     }
 
     public Orden crearOrden(Orden orden) {
@@ -68,7 +68,7 @@ public class OrdenService {
             throw new RuntimeException("Vehículo no encontrado");
         }
 
-        MecanicoDTO mecanicoDTO = mecanicoClient.obtenerMecanicoPorId(orden.getTrabajo().getMecanicoId());
+        MecanicoDTO mecanicoDTO = mecanicoClient.obtenerMecanicoPorId(orden.getMecanicoId());
         if (mecanicoDTO == null) {
             throw new RuntimeException("Mecánico no encontrado");
         }
@@ -96,21 +96,21 @@ public class OrdenService {
         repoOrden.delete(ordenExistente);
     }
 
-public OrdenDTO mostrarDetalleOrden(Integer id) {
-    Orden orden = repoOrden.findById(id).orElseThrow(() -> new RuntimeException("Orden no encontrada"));
+    public OrdenDTO mostrarDetalleOrden(Integer id) {
+        Orden orden = repoOrden.findById(id).orElseThrow(() -> new RuntimeException("Orden no encontrada"));
 
-    VehiculoDTO vehiculo = vehiculoClient.obtenerVehiculoPorId(orden.getVehiculoId());
-    MecanicoDTO mecanico = mecanicoClient.obtenerMecanicoPorId(orden.getMecanicoId());
-    ClienteDTO cliente = clienteClient.obtenerClientePorId(orden.getClienteId());
+        VehiculoDTO vehiculo = vehiculoClient.obtenerVehiculoPorId(orden.getVehiculoId());
+        MecanicoDTO mecanico = mecanicoClient.obtenerMecanicoPorId(orden.getMecanicoId());
+        ClienteDTO cliente = clienteClient.obtenerClientePorId(orden.getClienteId());
 
-    OrdenDTO dto = new OrdenDTO();
+        OrdenDTO dto = new OrdenDTO();
 
-    dto.setVehiculo(vehiculo);
-    dto.setMecanico(mecanico);
-    dto.setCliente(cliente);
-    dto.setFecha(orden.getFechaOrden().toString());
-    dto.setDescripcion(orden.getObservaciones());
+        dto.setVehiculo(vehiculo);
+        dto.setMecanico(mecanico);
+        dto.setCliente(cliente);
+        dto.setFecha(orden.getFechaOrden().toString());
+        dto.setDescripcion(orden.getObservaciones());
 
-    return dto;
+        return dto;
     }
 }

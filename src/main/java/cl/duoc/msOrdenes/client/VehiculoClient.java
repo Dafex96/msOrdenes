@@ -10,8 +10,4 @@ public interface VehiculoClient {
 
     @GetMapping("/api/v1/vehiculos/dto/{id}")
     VehiculoDTO obtenerVehiculoPorId(@PathVariable("id") Integer id);
-
-
-
-
 }

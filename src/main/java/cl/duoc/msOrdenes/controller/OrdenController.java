@@ -43,6 +43,16 @@ public class OrdenController {
             return ResponseEntity.notFound().build();
         }
     }
+
+    @GetMapping("/dto/{id}")
+    public ResponseEntity<OrdenDTO> obtenerOrdenDTOPorId(@PathVariable Integer id){
+        try {
+            OrdenDTO ordenDTO = service.mostrarDetalleOrden(id);
+            return ResponseEntity.ok(ordenDTO);
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
     
     @GetMapping("/trabajo/{id}")
     public ResponseEntity<Trabajo> obtenerTrabajoPorId(@PathVariable Integer id){

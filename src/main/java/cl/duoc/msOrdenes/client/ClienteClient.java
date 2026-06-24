@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import cl.duoc.msOrdenes.dto.ClienteDTO;
 
-@FeignClient(name = "msClientes", url = "http://localhost:8081")
+@FeignClient(name = "msClientes")
 public interface ClienteClient {
 
     @GetMapping("/api/v1/clientes/dto/{id}")
